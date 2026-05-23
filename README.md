@@ -1,4 +1,5 @@
 # 🚀 Django ISTAT Deployment
+[![Deploy to Koyeb](https://www.koyeb.com/static/images/deploy/button.svg)](https://app.koyeb.com/deploy?type=git&repository=github.com/FraCata00/django-istat-deploy&branch=main&name=django-istat-deploy)
 
 Production-ready deployment setup for the **Django ISTAT Italian Places** project.
 
