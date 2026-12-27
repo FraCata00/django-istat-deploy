@@ -13,4 +13,4 @@ dj-database-url>=2.1
 
 # Server + static files
 gunicorn>=21
-whitenoise[brotli]>=6.6
+whitenoise[brotli]>=6.12.0
