@@ -1,12 +1,17 @@
 #!/bin/sh
+set -e
+
 echo "Applying migrations..."
 python manage.py migrate --noinput
 
 echo "Collecting static files..."
 python manage.py collectstatic --noinput
 
-echo "Remember to set import istat data"
-echo "Use -> python manage.py import_istat_data --force"
+comuni=$(python manage.py shell -c "from comuni_italiani.models import Comune; print(Comune.objects.count())" | tail -n 1)
+if [ "$comuni" = "0" ]; then
+  echo "Empty database: importing the ISTAT data..."
+  python manage.py import_istat_data --force
+fi
 
 echo "Starting Gunicorn..."
 exec gunicorn config.wsgi:application \
