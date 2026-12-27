@@ -11,7 +11,5 @@ services:
       - key: ALLOWED_HOSTS
         # custom domain (es. is-a.dev): ".onrender.com,djangoistat.is-a.dev"
         value: ".onrender.com"
-      - key: DATABASE_URL
-        sync: false
     healthCheckPath: /health/
     autoDeploy: true

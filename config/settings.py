@@ -26,7 +26,6 @@ INSTALLED_APPS = [
     "django_filters",
     "comuni_italiani",
     "drf_spectacular",
-    "config",
 ]
 
 MIDDLEWARE = [
@@ -43,15 +42,13 @@ MIDDLEWARE = [
 ROOT_URLCONF = "config.urls"
 WSGI_APPLICATION = "config.wsgi.application"
 
-import dj_database_url  # noqa: E402
-
+# Written by the Dockerfile. The API only reads it.
 DATABASES = {
-    "default": dj_database_url.config(
-        env="DATABASE_URL",
-        default="sqlite:///db.sqlite3",
-        conn_max_age=60,
-        conn_health_checks=True,
-    )
+    "default": {
+        "ENGINE": "django.db.backends.sqlite3",
+        "NAME": BASE_DIR / "istat.sqlite3",
+        "CONN_MAX_AGE": None,
+    }
 }
 
 REST_FRAMEWORK = {
