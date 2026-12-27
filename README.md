@@ -21,17 +21,16 @@ It focuses on:
 
 - Docker
 - Docker Compose
-- PostgreSQL
+- SQLite
 - Django
 
 ---
 
-## 🐳 Services
+## 🐳 Data
 
-The system is composed of:
+There is no database server. The build of the Docker image downloads the ISTAT list and saves it in a SQLite file inside the image, and the API only reads it.
 
-- **web** → Django application
-- **db** → PostgreSQL database
+To update the data, build the image again without the cache and deploy it. The `id` of a place can change in a new build: use the ISTAT `code` to recognise it.
 
 ---
 
@@ -42,8 +41,6 @@ git clone https://github.com/FraCata00/django-istat-deploy.git
 cd django-istat-deploy
 
 docker-compose up --build -d
-docker-compose exec web python manage.py migrate
-docker-compose exec web python manage.py import_istat_data --force
 ```
 
 ---
@@ -56,11 +53,8 @@ docker-compose exec web python manage.py import_istat_data --force
 |---|---|---|
 | `DJANGO_SECRET_KEY` | yes | |
 | `ALLOWED_HOSTS` | yes | comma-separated |
-| `DATABASE_URL` | yes | `postgres://user:password@host:5432/name`; without it, a SQLite file inside the container |
 | `DJANGO_DEBUG` | no | default `false` |
 | `THROTTLE_ANON_RATE` | no | default `200/hour` |
-
-At every start, `entrypoint.sh` runs the migrations and `python manage.py update_istat_data`, which imports the ISTAT data if the database is empty or has rows from the old ISTAT file, and deletes the places that no longer exist. If the import fails, the API starts with the data it has. To import again by hand, run `python manage.py import_istat_data --force`.
 
 ---
 
@@ -68,7 +62,7 @@ At every start, `entrypoint.sh` runs the migrations and `python manage.py update
 
 - Public API: https://djangoistat.koyeb.app
 - Local API: http://localhost:8000/comuni_italiani/
-- Health: `/health/`, and `/health/db/`, which also queries the database
+- Health: `/health/`
 
 ---
 
