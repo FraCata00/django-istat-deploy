@@ -4,10 +4,10 @@ services:
     runtime: docker
     dockerfilePath: ./Dockerfile
     envVars:
-      - key: SECRET_KEY
+      - key: DJANGO_SECRET_KEY
         generateValue: true
-      - key: DEBUG
-        value: "False"
+      - key: DJANGO_DEBUG
+        value: "false"
       - key: ALLOWED_HOSTS
         # custom domain (es. is-a.dev): ".onrender.com,djangoistat.is-a.dev"
         value: ".onrender.com"
