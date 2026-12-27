@@ -26,6 +26,7 @@ INSTALLED_APPS = [
     "django_filters",
     "comuni_italiani",
     "drf_spectacular",
+    "config",
 ]
 
 MIDDLEWARE = [

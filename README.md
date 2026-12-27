@@ -60,7 +60,7 @@ docker-compose exec web python manage.py import_istat_data --force
 | `DJANGO_DEBUG` | no | default `false` |
 | `THROTTLE_ANON_RATE` | no | default `200/hour` |
 
-On the host, `entrypoint.sh` runs the migrations and, if the database is empty, imports the ISTAT data. To update it later, run `python manage.py import_istat_data --force`.
+At every start, `entrypoint.sh` runs the migrations and `python manage.py update_istat_data`, which imports the ISTAT data if the database is empty or has rows from the old ISTAT file, and deletes the places that no longer exist. If the import fails, the API starts with the data it has. To import again by hand, run `python manage.py import_istat_data --force`.
 
 ---
 

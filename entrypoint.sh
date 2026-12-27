@@ -7,11 +7,8 @@ python manage.py migrate --noinput
 echo "Collecting static files..."
 python manage.py collectstatic --noinput
 
-comuni=$(python manage.py shell -c "from comuni_italiani.models import Comune; print(Comune.objects.count())" | tail -n 1)
-if [ "$comuni" = "0" ]; then
-  echo "Empty database: importing the ISTAT data..."
-  python manage.py import_istat_data --force
-fi
+# Only when the database is empty or has rows that are not in the current ISTAT file.
+python manage.py update_istat_data || echo "ISTAT import failed: starting with the data already in the database"
 
 echo "Starting Gunicorn..."
 exec gunicorn config.wsgi:application \
