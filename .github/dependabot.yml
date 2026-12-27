@@ -2,6 +2,8 @@ version: 2
 updates:
   - package-ecosystem: pip
     directory: /
+    # The build installs the newest versions in range: open a PR only for one outside it.
+    versioning-strategy: increase-if-necessary
     schedule:
       interval: monthly
     groups:
