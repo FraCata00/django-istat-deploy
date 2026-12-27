@@ -41,31 +41,34 @@ The system is composed of:
 git clone https://github.com/FraCata00/django-istat-deploy.git
 cd django-istat-deploy
 
-cp .env.example .env
-
-docker-compose up --build
+docker-compose up --build -d
+docker-compose exec web python manage.py migrate
+docker-compose exec web python manage.py import_istat_data --force
 ```
 
 ---
 
 ## 🔐 Environment Variables
 
-Create a .env file:
+`docker-compose.yml` already sets them for local use. Set them on the host:
 
-```env
-DEBUG=False
-SECRET_KEY=your_secret_key
-POSTGRES_DB=istat_db
-POSTGRES_USER=postgres
-POSTGRES_PASSWORD=postgres
-```
+| Variable | Required | Notes |
+|---|---|---|
+| `DJANGO_SECRET_KEY` | yes | |
+| `ALLOWED_HOSTS` | yes | comma-separated |
+| `DATABASE_URL` | yes | `postgres://user:password@host:5432/name`; without it, a SQLite file inside the container |
+| `DJANGO_DEBUG` | no | default `false` |
+| `THROTTLE_ANON_RATE` | no | default `200/hour` |
+
+On the host, `entrypoint.sh` runs the migrations and, if the database is empty, imports the ISTAT data. To update it later, run `python manage.py import_istat_data --force`.
 
 ---
 
 ## 📡 Application Access
 
-- API: http://localhost:8000/comuni_italiani/
-- Admin: http://localhost:8000/admin
+- Public API: https://djangoistat.koyeb.app
+- Local API: http://localhost:8000/comuni_italiani/
+- Health: `/health/`, and `/health/db/`, which also queries the database
 
 ---
 
