@@ -27,5 +27,8 @@ RUN export DJANGO_SECRET_KEY=build-time-placeholder \
 
 RUN chmod +x entrypoint.sh
 
+# The API only reads its files.
+USER nobody
+
 EXPOSE 8000
 CMD ["./entrypoint.sh"]
