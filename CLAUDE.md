@@ -28,7 +28,7 @@ CI builds the image, runs the tests inside it and calls its API.
 
 ## Errors
 
-`{"error": "Bad Request (400)"}` means that the `Host` of the request is not in `ALLOWED_HOSTS`. A wrong filter gives the name of the filter instead.
+`{"error": "Bad Request (400)"}` means that the `Host` of the request is not in `ALLOWED_HOSTS`: the log says which one. A wrong filter gives the name of the filter instead.
 
 ## Git
 
