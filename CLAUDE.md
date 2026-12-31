@@ -23,6 +23,7 @@ CI builds the image, runs the tests inside it and calls its API.
 
 - The README of the package and the portfolio (`fracata00.github.io`) link to `/comuni_italiani/comuni/?search=roma`, and the portfolio draws its map from the API with `page_size=500`.
 - `config/sqlite.py` replaces the `LIKE` of SQLite, which ignores the case of ASCII letters only. It assumes that every filter is a "contains": with a `startswith` it would give wrong results.
+- The documentation at `/` is [Scalar](https://github.com/scalar/scalar), loaded from jsDelivr: in `docs.html`, change its version and its `integrity` hash together, then open the page and press "Test". The descriptions of the filters come from the package; the titles and the example are in `config/openapi.py`.
 - There are no users, sessions or admin. `django.contrib.auth` is installed only for the migrations of the package.
 - Django stays on the LTS version.
 
