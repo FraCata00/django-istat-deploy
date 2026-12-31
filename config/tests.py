@@ -39,6 +39,11 @@ class ApiTest(TestCase):
         self.assertEqual(schema["info"]["version"], version("django-istat-italian-places"))
         self.assertNotIn("securitySchemes", schema["components"])
         self.assertEqual(TITLES.keys(), schema["paths"].keys())
+        # The descriptions come from the package.
+        for path, item in schema["paths"].items():
+            for parameter in item["get"].get("parameters", []):
+                with self.subTest(path, parameter=parameter["name"]):
+                    self.assertTrue(parameter.get("description"))
 
     def test_the_example_has_the_fields_of_the_api(self):
         comune = self.client.get("/comuni_italiani/comuni/").json()["results"][0]
