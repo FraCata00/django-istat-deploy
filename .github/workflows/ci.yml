@@ -48,6 +48,11 @@ jobs:
           curl -sS --fail "http://localhost:8000/comuni_italiani/comuni/?search=ROMA" | jq -e '.results[0].code == "058091"'
           curl -sS --fail "http://localhost:8000/comuni_italiani/comuni/?page_size=1" | jq -e '.count > 7500'
 
+      - name: Look for errors in the log
+        run: |
+          docker logs api > api.log 2>&1
+          ! grep -E 'ERROR|Traceback' api.log
+
       - name: Show the log of the API
         if: failure()
         run: docker logs api

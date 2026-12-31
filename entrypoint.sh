@@ -9,5 +9,6 @@ exec gunicorn config.wsgi:application \
 --max-requests 1000 \
 --max-requests-jitter 100 \
 --timeout 120 \
+--no-control-socket \
 --access-logfile - \
 --error-logfile -
