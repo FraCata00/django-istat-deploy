@@ -2,7 +2,7 @@
 
 The public API of [django-istat-italian-places](https://github.com/FraCata00/django-istat-italian-places): the regions, provinces and municipalities of Italy, from the [official ISTAT list](https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/). It is free and needs no key.
 
-- [Documentation of the API](https://djangoistat.koyeb.app/api/schema/swagger-ui/), where you can try it
+- [Documentation of the API](https://djangoistat.koyeb.app/), where you can try it
 - [An example](https://djangoistat.koyeb.app/comuni_italiani/comuni/?search=roma)
 
 The service sleeps when nobody uses it, so the first answer can take a few seconds.
@@ -43,7 +43,7 @@ curl "https://djangoistat.koyeb.app/comuni_italiani/comuni/?search=roma&page_siz
 | `/comuni_italiani/province/` | Provinces; the page of one lists its municipalities |
 | `/comuni_italiani/comuni/` | Municipalities, with their province |
 
-The [README of the package](https://github.com/FraCata00/django-istat-italian-places#api) lists the search and the filters. This API adds:
+The [documentation of the package](https://francescocataldo.dev/django-istat-italian-places/api/) lists the search and the filters. This API adds:
 
 - **Pages** of 100 results. `page_size` changes it, up to 500.
 - **A limit** of 200 requests an hour for each address. Over it, the answer is a 429.

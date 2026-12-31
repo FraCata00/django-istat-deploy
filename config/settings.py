@@ -71,15 +71,30 @@ REST_FRAMEWORK = {
 }
 
 SPECTACULAR_SETTINGS = {
-    "TITLE": "ISTAT Italian Places",
+    "TITLE": "Italian places",
     "VERSION": version("django-istat-italian-places"),
-    "DESCRIPTION": "Rest API for Italian places",
+    "DESCRIPTION": """
+The regions, provinces and municipalities of Italy, from the
+[official ISTAT list](https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/).
+Free, with no key.
+
+- **Limit:** 200 requests an hour for each address. Over it, the answer is a 429.
+- **Pages:** 100 results each. `page_size` changes it, up to 500.
+- **Ids:** save the ISTAT `code` of a place, not its `id`, which can change when the data is updated.
+
+For a Django project, use the package
+[django-istat-italian-places](https://github.com/FraCata00/django-istat-italian-places).
+""",
     "SERVE_INCLUDE_SCHEMA": False,
-    "SERVE_PERMISSIONS": ["rest_framework.permissions.AllowAny"],
-    "SERVE_AUTHENTICATION": [],
+    "POSTPROCESSING_HOOKS": [
+        "drf_spectacular.hooks.postprocess_schema_enums",
+        "config.openapi.complete",
+    ],
+    # The three groups of the documentation: regioni, province and comuni.
+    "SCHEMA_PATH_PREFIX": "/comuni_italiani",
 }
 
-# For the page of Swagger.
+# For the page of the documentation.
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
